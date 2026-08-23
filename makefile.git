@@ -1,0 +1,65 @@
+# Inicializar repositorio por primera vez:
+# make -f Makefile.git git-init
+
+# Subir cambios día a día:
+# make -f Makefile.git git-push MSG="Mensaje de commit"
+
+# Ver el estado:
+# make -f Makefile.git git-status
+
+# ==============================================================================
+# CONFIGURACIÓN PARA AUTOMATIZACIÓN DE GITHUB
+# ==============================================================================
+GITHUB_USER ?= usuario1
+REPO_NAME   ?= $(notdir $(CURDIR))
+REPO_URL    = https://github.com/$(GITHUB_USER)/$(REPO_NAME).git
+MSG         ?= Commit automatico desde Makefile
+
+# ------------------------------------------------------------------------------
+# REGIONAL: Inicializar Repositorio y Subir por Primera Vez (Puntos 2, 3, 4, 5)
+# ------------------------------------------------------------------------------
+git-init:
+	@echo "=== 1. Inicializando Repositorio Git Local ==="
+	git init
+	git branch -m main
+	@echo "=== 2. Creando archivo .gitignore ==="
+	@echo "*.hex" > .gitignore
+	@echo "*.ihx" >> .gitignore
+	@echo "*.rel" >> .gitignore
+	@echo "*.lst" >> .gitignore
+	@echo "*.sym" >> .gitignore
+	@echo "*.asm" >> .gitignore
+	@echo "*.mem" >> .gitignore
+	@echo "*.lk"  >> .gitignore
+	@echo "*.map" >> .gitignore
+	@echo "*.rst" >> .gitignore
+	@echo "*.bin" >> .gitignore
+	@echo ".DS_Store" >> .gitignore
+	@echo "Thumbs.db"  >> .gitignore
+	@echo "=== 3. Agregando Archivos y Primer Commit ==="
+	git add .
+	git commit -m "Version inicial de $(REPO_NAME)"
+	@echo "=== 4. Vinculando con GitHub ==="
+	@git remote add origin $(REPO_URL) 2>/dev/null || git remote set-url origin $(REPO_URL)
+	@echo "=== 5. Subiendo Codigo a GitHub ==="
+	git push -u origin main
+
+# ------------------------------------------------------------------------------
+# REGIONAL: Subir Cambios del Día a Día (Punto 7)
+# ------------------------------------------------------------------------------
+git-push:
+	@echo "=== Agregando Cambios ==="
+	git add .
+	@echo "=== Creando Commit ==="
+	git commit -m "$(MSG)"
+	@echo "=== Subiendo a GitHub ==="
+	git push
+
+# ------------------------------------------------------------------------------
+# REGIONAL: Ver Estado y Logs (Punto 7)
+# ------------------------------------------------------------------------------
+git-status:
+	git status
+
+git-log:
+	git log --oneline
