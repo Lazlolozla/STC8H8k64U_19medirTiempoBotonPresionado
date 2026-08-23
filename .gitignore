@@ -1,0 +1,24 @@
+# Salidas de compilación de SDCC
+*.asm
+*.cdb
+*.ihx
+*.lk
+*.lst
+*.map
+*.mem
+*.omf
+*.perf
+*.rst
+*.rel
+*.sym
+*.hex
+
+# Directorios binarios
+build/
+bin/
+
+# Sistema y editores
+*~
+*.swp
+.DS_Store
+.vscode/
